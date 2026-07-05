@@ -1,0 +1,64 @@
+{
+  "schema_version": "distrokid_upload_metadata_v1",
+  "artist": {
+    "name": "Kharivox"
+  },
+  "release": {
+    "title": "Black Signal",
+    "release_date": "2026-07-02",
+    "record_label": "Kharivox",
+    "language": "English",
+    "primary_genre": "Electronic",
+    "primary_subgenre": "Techno",
+    "album_price_usd": 5.99
+  },
+  "defaults": {
+    "songwriter": {
+      "name": "Sergio Alexandre Teves Peixoto",
+      "name_parts": {
+        "first": "Sergio",
+        "middle": "Alexandre Teves",
+        "last": "Peixoto"
+      },
+      "role": "Music and lyrics"
+    },
+    "apple_music": {
+      "performer": {
+        "role": "Singing & vocals",
+        "name": "Kharivox"
+      },
+      "producer": {
+        "role": "Producer",
+        "name": "Sergio Alexandre Teves Peixoto"
+      }
+    },
+    "ai": {
+      "enabled": true,
+      "check_music": true,
+      "check_all_audio": true
+    }
+  },
+  "tracks": [
+    {
+      "track_number": 1,
+      "title": "Black Signal",
+      "wav_filename": "01-black-signal.wav",
+      "explicit": false,
+      "instrumental": false
+    },
+    {
+      "track_number": 2,
+      "title": "Frequency Collapse",
+      "wav_filename": "02-frequency-collapse.wav",
+      "explicit": false,
+      "instrumental": true
+    },
+    {
+      "track_number": 3,
+      "title": "Subterranean Arc",
+      "wav_filename": "03-subterranean-arc.wav",
+      "explicit": false,
+      "instrumental": false
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "distrokid_upload_metadata_v1",
+  "title": "DistroKid Upload Metadata v1",
+  "description": "Schema for the OS DistroKid Chrome Extension automation payload. Every field documented here maps directly to a DistroKid form element filled by the extension.",
+  "type": "object",
+  "required": ["schema_version", "artist", "release", "tracks"],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "distrokid_upload_metadata_v1",
+      "description": "Must be exactly this string. Extension rejects any other value."
+    },
+    "artist": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Artist display name as it appears on DSPs.",
+          "example": "Kharivox"
+        }
+      }
+    },
+    "release": {
+      "type": "object",
+      "required": ["title"],
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Album title. No track numbers or special formatting."
+        },
+        "release_date": {
+          "type": "string",
+          "format": "date",
+          "description": "ISO 8601 date string (YYYY-MM-DD).",
+          "example": "2026-07-02"
+        },
+        "record_label": {
+          "type": "string",
+          "description": "Record label name. Falls back to artist.name if omitted.",
+          "example": "Kharivox"
+        },
+        "language": {
+          "type": "string",
+          "description": "Primary language of the release.",
+          "example": "English"
+        },
+        "primary_genre": {
+          "type": "string",
+          "description": "DistroKid primary genre (must match DistroKid dropdown values exactly).",
+          "example": "Electronic"
+        },
+        "primary_subgenre": {
+          "type": "string",
+          "description": "DistroKid subgenre (must match DistroKid dropdown values exactly).",
+          "example": "Techno"
+        },
+        "album_price_usd": {
+          "type": "number",
+          "default": 5.99,
+          "description": "Album price in USD. Defaults to 5.99 if not set."
+        }
+      }
+    },
+    "defaults": {
+      "type": "object",
+      "description": "Default values applied to all tracks unless overridden at the track level.",
+      "properties": {
+        "songwriter": {
+          "type": "object",
+          "description": "Songwriter credits applied to every track.",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Full name of the songwriter.",
+              "example": "Sergio Alexandre Teves Peixoto"
+            },
+            "name_parts": {
+              "type": "object",
+              "properties": {
+                "first":  { "type": "string", "example": "Sergio" },
+                "middle": { "type": "string", "example": "Alexandre Teves" },
+                "last":   { "type": "string", "example": "Peixoto" }
+              }
+            },
+            "role": {
+              "type": "string",
+              "enum": ["Music and lyrics", "Music", "Lyrics"],
+              "example": "Music and lyrics"
+            }
+          }
+        },
+        "apple_music": {
+          "type": "object",
+          "description": "Apple Music credits section (performer + producer).",
+          "properties": {
+            "performer": {
+              "type": "object",
+              "properties": {
+                "role": { "type": "string", "example": "Singing & vocals" },
+                "name": { "type": "string", "example": "Kharivox" }
+              }
+            },
+            "producer": {
+              "type": "object",
+              "properties": {
+                "role": { "type": "string", "example": "Producer" },
+                "name": { "type": "string", "example": "Sergio Alexandre Teves Peixoto" }
+              }
+            }
+          }
+        },
+        "ai": {
+          "type": "object",
+          "description": "AI disclosure settings. Controls the AI-generated content disclosure step.",
+          "properties": {
+            "enabled":        { "type": "boolean", "default": true },
+            "check_music":    { "type": "boolean", "default": true, "description": "Check the 'Music' AI disclosure checkbox." },
+            "check_all_audio":{ "type": "boolean", "default": true, "description": "Check the 'All of the audio' AI disclosure checkbox." }
+          }
+        }
+      }
+    },
+    "tracks": {
+      "type": "array",
+      "description": "Array of track objects. Each maps to one DistroKid track row.",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["track_number", "title", "wav_filename"],
+        "properties": {
+          "track_number": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "1-based track position. Controls DistroKid row order and DSP track number metadata."
+          },
+          "title": {
+            "type": "string",
+            "description": "CLEAN title only. No numeric prefix (e.g. '01 Title' is REJECTED by DistroKid DSP validation). Use 'Black Signal', not '01 Black Signal'."
+          },
+          "wav_filename": {
+            "type": "string",
+            "description": "Exact lowercase filename of the WAV master on disk. The extension matches by exact string. Must equal the actual filename in the loaded WAV folder.",
+            "example": "01-black-signal.wav"
+          },
+          "explicit": {
+            "type": "boolean",
+            "default": false,
+            "description": "Whether the track contains explicit content."
+          },
+          "instrumental": {
+            "type": "boolean",
+            "default": false,
+            "description": "Whether the track is instrumental (no vocals)."
+          },
+          "version": {
+            "type": "string",
+            "description": "Optional version label (e.g. 'Radio Edit', 'Extended Mix')."
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}
